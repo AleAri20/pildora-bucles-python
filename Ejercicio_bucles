@@ -1,0 +1,30 @@
+☕ Reto de aplicación: Starbucks Express (Hora Punta)Bloque 3 · Reto de aplicación · Bucles for, while, range(), enumerate(), zip(), break y continueInstruccionesTrabaja individualmente o en parejas. Tiempo total: 15–20 minutos.Ejecuta las celdas en orden: algunos ejercicios usan lo que hiciste en los anteriores.Usa bucles (for, while) y las herramientas vistas en la sesión.Cada ejercicio tiene su resultado esperado para que compruebes si vas bien.Si terminas antes, pasa al siguiente nivel. Si no llegas al último, no pasa nada.NivelesNivelTiempoQué trabajas🟢 1 · Calentamiento~4 minfor sobre listas, range() y recorrer diccionarios con .items()🟡 2 · Reto principal~9 minenumerate(), zip(), continue y break🔴 3 · DesafíoExtraBucle while sin bucles infinitos y combinar bucles con condicionesDatos de partidaEjecuta esta celda primero. No la modifiques.Python# Lista de bebidas en la barra
+bebidas = ["Latte", "Americano", "Matcha", "Cappuccino"]
+
+# Lista de clientes en el mismo orden
+clientes = ["Ana", "Luis", "Sofía", "Diego"]
+
+# Diccionario: bebida -> precio en euros
+menu = {
+    "Latte": 4.5,
+    "Americano": 3.0,
+    "Matcha": 5.0
+}
+
+# Cola de pedidos con un imprevisto
+cola = ["Latte", "Descafeinado", "Matcha", "Americano"]
+🟢 Nivel 1 · Calentamiento1.1 · Lista con forRecorre bebidas con un bucle for.Imprime cada bebida precedida de "Preparando: " (por ejemplo, Preparando: Latte).
+💡 Pista: for bebida in bebidas: y print(...).Python# TODO: Implementar aquí
+Resultado esperado: imprime una línea por cada una de las 4 bebidas (Preparando: Latte, etc.).1.2 · range()Usa un bucle for con range(1, 4) para simular añadir shots de café.Imprime en cada vuelta "Shot número " seguido del número.
+💡 Pista: recuerda que range(1, 4) genera 1, 2 y 3.Python# TODO: Implementar aquí
+Resultado esperado:Shot número 1Shot número 2Shot número 31.3 · Diccionario con .items()Recorre menu.items() desempaquetando bebida y precio.Imprime cada línea en el formato Latte -> 4.5 €.
+💡 Pista: for bebida, precio in menu.items():.Python# TODO: Implementar aquí
+Resultado esperado: muestra las 3 bebidas del menú con su precio.🟡 Nivel 2 · Reto principal2.1 · enumerate()Recorre clientes usando enumerate(clientes, start=1).Imprime el número de turno y el nombre del cliente con el formato Turno 1: Ana.
+💡 Pista: for turno, cliente in enumerate(clientes, start=1):.Python# TODO: Implementar aquí
+Resultado esperado:Turno 1: AnaTurno 2: LuisTurno 3: SofíaTurno 4: Diego2.2 · zip()Recorre clientes y bebidas a la vez usando zip().Imprime Ana pide Latte para cada pareja.
+💡 Pista: for cliente, bebida in zip(clientes, bebidas):.Python# TODO: Implementar aquí
+Resultado esperado: 4 líneas emparejando cada cliente con su bebida.2.3 · continue y breakRecorre cola con un bucle for.Si pedido == "Descafeinado", imprime "Sin descafeinado, saltamos..." y usa continue.Si pedido == "Matcha", imprime "¡Se acabó el Matcha! Cerramos barra." y usa break.En cualquier otro caso, imprime "Entregado: " seguido del pedido.
+💡 Pista: primero comprueba continue y luego break dentro del for.Python# TODO: Implementar aquí
+Resultado esperado: entrega Latte, salta Descafeinado, y al llegar a Matcha corta el bucle (no llega a entregar Americano).🔴 Nivel 3 · Desafío3.1 · Bucle while sin bucle infinitoCrea una variable vasos = 3.Mientras vasos > 0, imprime "Quedan " + str(vasos) + " vasos por lavar" (o un f-string) y resta 1 a vasos.Al terminar el bucle, imprime "¡Barra limpia!".
+💡 Pista: usa vasos -= 1 (o vasos = vasos - 1) dentro del while para que no sea un bucle infinito.Python# TODO: Implementar aquí
+Resultado esperado: imprime los 3 pasos (3, 2, 1) y al final ¡Barra limpia!.
